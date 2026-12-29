@@ -1,0 +1,198 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<title>Motif demo</title>
+<meta name="claude:search" content="Landing page for Motif, a storybook rhythm game that you play in the browser. Press Play to open the demo, or read about the story, the keys, the project and its theme of music and memory loss. In English and Portuguese. Dark night sky, cream moon and a pink theatre, hand drawn. A music game in the style of falling-note games.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IM+Fell+English&family=Alegreya:wght@400;500;700&display=swap">
+<style>
+:root{--night:#111516;--moon:#f5f0df;--pink:#ec7195;--plum:#3a1826;--teal:#7fb0b2;--soft:#c3c4ba;color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;background:var(--night)}
+body{margin:0;background:var(--night);color:var(--moon);font:17px/1.55 Alegreya,Georgia,serif;overflow-x:clip}
+h1,h2,h3,.btn{font-family:"IM Fell English",Georgia,serif;font-weight:400;line-height:1.1;margin:0;text-wrap:balance}
+h2{font-size:clamp(32px,4.6vw,50px)}h3{font-size:26px}p{margin:0;max-width:60ch}
+img{max-width:100%;height:auto;display:block}a{color:inherit}
+.in{max-width:1240px;margin:auto;padding:clamp(48px,7vw,96px) max(16px,4vw)}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:54px;padding:6px 32px 9px;border:0;border-radius:40px;background:var(--pink);color:#1c0b12;font-size:26px;cursor:pointer}
+.btn:hover{background:#ff8fae}
+:focus-visible{outline:3px solid var(--moon);outline-offset:3px}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{animation:none!important;transition:none!important}}
+</style></head><body>
+
+<style>
+.hero{position:relative;min-height:min(100svh,1100px);display:flex;flex-direction:column;align-items:center;overflow:hidden;background:var(--night) url(art/stars.webp) center top/max(1440px,100%) auto}
+nav{align-self:stretch;display:flex;flex-wrap:wrap;justify-content:flex-end;gap:clamp(14px,3vw,32px);padding:14px max(16px,4vw)}
+nav a,nav button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:pointer;display:flex;align-items:center;min-height:44px;text-decoration:none}nav a:hover,nav button:hover{text-decoration:underline}
+.title{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;padding:0 16px 22px;text-align:center}
+.title img{width:min(487px,78vw,50svh)}
+.title p{font-size:20px;max-width:40ch;text-wrap:balance;text-shadow:0 0 6px var(--night),0 0 6px var(--night)}
+.title small{font-size:15px;color:var(--soft)}
+.stage{width:max(100%,620px);max-width:1500px;flex:none;aspect-ratio:1431/547;-webkit-mask:linear-gradient(#000 62%,transparent 98%);mask:linear-gradient(#000 62%,transparent 98%);background:url(art/theatre.webp) center top/100% auto no-repeat}
+</style>
+<header class="hero">
+<nav aria-label="Page"><a href="#story" data-pt="História">Story</a><a href="#controls" data-pt="Como jogar">How to play</a><a href="#about" data-pt="Sobre">About</a><button type="button" id="lang" lang="pt-BR">Português</button></nav>
+<div class="title">
+<h1><img src="art/logo.webp" width="487" height="369" alt="Motif"></h1>
+<p data-pt="Um jogo de ritmo em forma de livro ilustrado sobre a magia humana que resiste ao tempo: a música.">A storybook rhythm game about the human magic that withstands time: music.</p>
+<button class="btn" id="play" type="button" data-pt="Jogar a demo">Play the demo</button>
+<small data-pt="Grátis, no navegador. Cerca de 48 MB, melhor no computador e com som.">Free, in your browser. About 48 MB, best on a computer with sound on.</small>
+</div>
+<div class="stage" role="img" aria-label="A pink theatre with its curtain closed" data-pt-alt="Um teatro rosa com a cortina fechada"></div>
+</header>
+
+<style>
+#story{background:url(art/stars.webp) center top/max(1440px,100%) auto}
+#story h2,#story figcaption{text-shadow:0 0 6px var(--night),0 0 6px var(--night)}
+.tale{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:clamp(20px,3vw,40px);margin-top:36px}
+.tale figure{margin:0;grid-column:span 4}.tale figure:first-child{grid-column:span 12}
+.tale img{width:100%;aspect-ratio:4/3;object-fit:cover;border-radius:6px;border:2px solid #4a4f50}
+.tale figure:first-child img{aspect-ratio:2.1;object-position:50% 38%}
+.tale figure:nth-child(n+2){grid-column:span 6}
+figcaption{margin-top:12px;font-size:19px;max-width:52ch}
+@media(max-width:620px){.tale figure:nth-child(n){grid-column:span 12}.tale figure:first-child img{aspect-ratio:4/3}}
+</style>
+<main>
+<section id="story"><div class="in">
+<h2 data-pt="Era uma vez, numa terra distante">Once upon a time, in a faraway land</h2>
+<div class="tale">
+<figure><img src="art/humans_and_faeries.jpg" alt="Fairies, a mermaid and a deer on pink hills under a night sky, with a family sitting on a crescent moon" data-pt-alt="Fadas, uma sereia e um cervo em colinas rosa sob o céu noturno, com uma família sentada na lua crescente" loading="lazy"><figcaption data-pt="Humanos e fadas dividem a mesma noite. Com sua magia, as fadas enfeitam e abrilhantam o mundo.">Humans and faeries share the same night. The fae, blessed with magic, embellish and bedazzle the world.</figcaption></figure>
+<figure><img src="art/their_role.jpg" alt="A family of four on a large crescent moon" data-pt-alt="Uma família de quatro pessoas numa grande lua crescente" loading="lazy"><figcaption data-pt="Os humanos, por outro lado, protegem as fadas e a natureza. Eles não possuem poderes mágicos, e seu papel é o de testemunhar a magia.">The humans, on the other hand, protect the fae and nature. They possess no magical powers, and their role is to bear witness to the magic.</figcaption></figure>
+<figure><img src="art/child_reaches.jpg" alt="A child in a tall hat reaching for a flute carried by a small fairy" data-pt-alt="Uma criança de chapéu alto estende a mão para uma flauta trazida por uma pequena fada" loading="lazy"><figcaption data-pt="Essa paz dura eras. Até que uma criança humana recebe uma flauta, e tudo muda.">This peace lasts for ages. Until a human child is handed a flute, and everything changes.</figcaption></figure>
+</div>
+</div></section>
+
+<style>
+.how{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:clamp(28px,5vw,72px);align-items:center}
+.how>img{border-radius:6px;width:100%}
+.keys{display:flex;gap:12px;margin:26px 0 10px}
+.keys kbd{flex:1;max-width:84px;aspect-ratio:1;display:grid;place-items:center;border:2px solid var(--c);border-bottom-width:7px;border-radius:12px;font:700 30px Alegreya,Georgia,serif;color:var(--c)}
+dl{margin:22px 0 0;display:grid;grid-template-columns:auto minmax(0,1fr);gap:10px 20px}
+dt{font-weight:700;color:var(--pink)}dd{margin:0}
+@media(max-width:820px){.how{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section id="controls"><div class="in how">
+<img id="shot" src="art/play.jpg" alt="The child plays the flute on the moon while stars fall down four lanes marked D, F, J and K" data-pt-alt="A criança toca flauta na lua enquanto estrelas caem por quatro faixas marcadas D, F, J e K" loading="lazy">
+<div><h2 data-pt="Pegue cada estrela na hora certa">Catch each star as it lands</h2>
+<div class="keys"><kbd style="--c:#f28aa5">D</kbd><kbd style="--c:#ffc94d">F</kbd><kbd style="--c:#1fe5b4">J</kbd><kbd style="--c:#c58cf2">K</kbd></div>
+<p data-pt="Uma tecla para cada faixa. As setas também funcionam: esquerda, baixo, cima, direita.">One key for each lane. The arrow keys work too: left, down, up, right.</p>
+<dl><dt data-pt="Notas longas">Long notes</dt><dd data-pt="Segure a tecla até o fim da cauda.">Keep the key down until the tail ends.</dd>
+<dt data-pt="Espaço ou clique">Space or click</dt><dd data-pt="Vira a página da história.">Turn the page in the story.</dd>
+<dt>Esc</dt><dd data-pt="Pausa a música.">Pause the song.</dd>
+<dt data-pt="Cinco estrelas">Five stars</dt><dd data-pt="Elas se apagam quando você erra. Sem nenhuma, a música para e você pode tentar de novo.">They go out as you miss. Lose them all and the song stops, so you can try again.</dd>
+<dt data-pt="No celular">On a phone</dt><dd data-pt="Quatro botões aparecem embaixo do jogo.">Four buttons appear under the game.</dd></dl>
+</div></div></section>
+
+<style>
+#about{background:var(--moon);color:#23201a}
+#about .in{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:36px clamp(28px,5vw,72px)}
+#about h2{grid-column:1/-1}#about p+p{margin-top:12px}
+.warn{background:var(--plum);color:var(--moon);border-radius:6px;padding:22px 24px 24px}.warn h3{margin-bottom:8px}
+.themes{grid-column:1/-1;display:grid;grid-template-columns:inherit;gap:14px clamp(28px,5vw,72px);border-top:1px solid #23201a40;padding-top:32px}
+.themes h3{grid-column:1/-1}#about .themes p{margin:0}
+@media(max-width:720px){#about .in,.themes{grid-template-columns:minmax(0,1fr)}}
+footer{text-align:center;background:var(--pink);color:#1c0b12}
+footer .in{display:grid;justify-items:center;gap:20px;padding-block:56px}
+footer .btn{background:#1c0b12;color:var(--moon)}footer .btn:hover{background:var(--plum)}
+footer :focus-visible{outline-color:#1c0b12}
+</style>
+<section id="about"><div class="in">
+<h2 data-pt="Um jogo experimental sobre música">An experimental game about music</h2>
+<div><p data-pt="Motif é um jogo experimental de Bia Férre, feito como trabalho de conclusão de curso em Ciência da Computação no Centro de Informática da UFPE, no Recife. A história é contada pelo jeito de jogar, além das imagens e das palavras.">Motif is an experimental game by Bia Férre, made as her undergraduate thesis in Computer Science at the Centro de Informática, UFPE, in Recife, Brazil. The story is told through the way the game plays, as well as through its pictures and words.</p>
+<p data-pt="Esta é uma primeira demo, com duas fases e a história entre elas. A música e o formato das notas são provisórios.">This is an early demo with two songs to play and the story between them. The music and the shape of the notes are temporary.</p></div>
+<div class="warn"><h3 data-pt="Antes de jogar">Before you play</h3><p data-pt="A segunda metade tem imagens que tremem e piscam. Evite essa parte se você é sensível a luzes piscantes.">The second half has shaking, flickering pictures. Skip it if you are sensitive to flashing images.</p></div>
+<div class="themes"><h3 data-pt="Temas da história">Themes in the story</h3>
+<p data-pt="A ideia do jogo é representar de forma lúdica a relação entre a memória, a perda dela e a música, entendida por especialistas como sendo chave para o bem viver de pessoas com estágios variados de demência.">The idea of the game is to represent, in a playful way, the relationship between memory, its loss, and music, which specialists understand as key to living well for people at various stages of dementia.</p>
+<p data-pt="A protagonista, humana e, portanto, sujeita a tais condições, envelhecerá ao longo da trama, sendo acometida por uma perda de memória crescente que impactará também a gameplay, como testado na segunda parte dessa demo. Até o fim, porém, a música será sua fiel companheira, reunindo companheiros ao seu redor, consolidando seu lugar como a verdadeira magia que nós, humanos, temos.">The protagonist, human and therefore subject to such conditions, will grow old over the course of the story, with a growing memory loss that also affects the gameplay, as tested in the second part of this demo. Until the end, however, music will be her faithful companion, gathering companions around her and securing its place as the true magic that we humans have.</p></div>
+</div></section>
+</main>
+<footer><div class="in"><h2 data-pt="A cortina está esperando">The curtain is waiting</h2><button class="btn" type="button" data-pt="Jogar a demo">Play the demo</button></div></footer>
+
+<style>
+#box{position:fixed;inset:0;z-index:9;background:var(--night);display:flex;flex-direction:column}
+#box[hidden]{display:none}
+#bar{display:flex;justify-content:flex-end;gap:4px;padding:2px 8px}
+#bar button{min-height:44px;padding:0 14px;border:0;background:none;color:var(--moon);font:17px Alegreya,Georgia,serif;cursor:pointer}#bar button:hover{text-decoration:underline}
+#frame{flex:1;display:flex}#frame iframe{flex:1;border:0;width:100%;height:100%}
+#pads{display:none;grid-template-columns:repeat(4,1fr);gap:8px;padding:8px 8px max(12px,env(safe-area-inset-bottom));height:34%}
+#pads button{border:2px solid var(--c);background:color-mix(in srgb,var(--c) 14%,transparent);border-radius:12px;touch-action:none;user-select:none;-webkit-user-select:none;color:var(--c);font:700 26px Alegreya,Georgia,serif}
+#pads button.on{background:var(--c)}
+@media(pointer:coarse){#pads{display:grid}}
+@media(pointer:coarse) and (orientation:landscape){#pads{height:26%}}
+</style>
+<div id="box" role="dialog" aria-modal="true" aria-label="Motif, the game" hidden>
+<div id="bar"><button type="button" id="full" data-pt="Tela cheia">Full screen</button><button type="button" id="close" data-pt="Fechar o jogo">Close game</button></div>
+<div id="frame"></div>
+<div id="pads"><button type="button" data-k="KeyD" style="--c:#f28aa5">D</button><button type="button" data-k="KeyF" style="--c:#ffc94d">F</button><button type="button" data-k="KeyJ" style="--c:#1fe5b4">J</button><button type="button" data-k="KeyK" style="--c:#c58cf2">K</button></div>
+</div>
+<script>
+{
+const $ = id => document.getElementById(id);
+const rest = document.querySelectorAll('header,main,footer');
+let game = null, from = null, language = 'en';
+
+// Portuguese text sits beside the English in data-pt (and data-pt-alt for pictures).
+const speak = code => {
+	language = code;
+	document.documentElement.lang = code === 'pt' ? 'pt-BR' : 'en';
+	document.querySelectorAll('[data-pt]').forEach(part => {
+		part.dataset.en ??= part.textContent;
+		part.textContent = part.dataset[code];
+	});
+	document.querySelectorAll('[data-pt-alt]').forEach(part => {
+		const name = part.alt === undefined ? 'aria-label' : 'alt';
+		part.dataset.enAlt ??= part.getAttribute(name);
+		part.setAttribute(name, part.dataset[code + 'Alt']);
+	});
+	$('shot').src = code === 'pt' ? 'art/play-pt.jpg' : 'art/play.jpg';
+	$('lang').textContent = code === 'pt' ? 'English' : 'Português';
+	$('lang').lang = code === 'pt' ? 'en' : 'pt-BR';
+};
+let saved = null;
+try { saved = localStorage.getItem('motif-language'); } catch {}
+speak(saved ?? (navigator.language.toLowerCase().startsWith('pt') ? 'pt' : 'en'));
+$('lang').addEventListener('click', () => {
+	speak(language === 'pt' ? 'en' : 'pt');
+	try { localStorage.setItem('motif-language', language); } catch {}
+});
+const focusGame = () => { game?.focus(); game?.contentWindow?.postMessage('motif-focus', '*'); };
+const open = event => {
+	from = event.currentTarget;
+	game = document.createElement('iframe');
+	game.src = 'game/play.html#' + language;
+	game.title = 'Motif';
+	game.allow = 'autoplay; fullscreen';
+	$('frame').replaceChildren(game);
+	$('box').hidden = false;
+	document.body.style.overflow = 'hidden';
+	rest.forEach(part => part.inert = true);
+	game.focus();
+};
+const close = () => {
+	if (document.fullscreenElement) document.exitFullscreen().catch(() => {});
+	$('frame').replaceChildren();  // Also stops the music and frees the memory.
+	game = null;
+	$('box').hidden = true;
+	document.body.style.overflow = '';
+	rest.forEach(part => part.inert = false);
+	from?.focus();
+};
+document.querySelectorAll('.btn').forEach(button => button.addEventListener('click', open));
+$('close').addEventListener('click', close);
+$('full').hidden = !document.fullscreenEnabled;
+$('full').addEventListener('click', () => {
+	(document.fullscreenElement ? document.exitFullscreen() : $('box').requestFullscreen()).catch(() => { $('full').hidden = true; });
+	focusGame();
+});
+document.addEventListener('fullscreenchange', () => $('full').textContent = document.fullscreenElement
+	? (language === 'pt' ? 'Sair da tela cheia' : 'Leave full screen')
+	: $('full').dataset[language]);
+addEventListener('message', event => { if (event.source === game?.contentWindow && event.data === 'motif-ready') focusGame(); });
+document.querySelectorAll('#pads button').forEach(pad => {
+	const send = down => { pad.classList.toggle('on', down); game?.contentWindow.postMessage({key: pad.dataset.k, down}, '*'); };
+	pad.addEventListener('pointerdown', event => { event.preventDefault(); send(true); });
+	for (const end of ['pointerup', 'pointercancel']) pad.addEventListener(end, () => send(false));
+	pad.addEventListener('contextmenu', event => event.preventDefault());
+});
+}
+</script>
+</body></html>
